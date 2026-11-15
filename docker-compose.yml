@@ -1,0 +1,15 @@
+# Airflow en local (Airflow ne fonctionne pas nativement sous Windows).
+# Lancer : docker compose up -d   puis ouvrir http://localhost:8080
+services:
+  airflow:
+    image: apache/airflow:3.3.2
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dag
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"  # pas de login en local
+      _PIP_ADDITIONAL_REQUIREMENTS: "scikit-learn==1.9.1 pandas joblib"
+    volumes:
+      - .:/opt/project  # le projet entier : DAG, src/, data/, models/
