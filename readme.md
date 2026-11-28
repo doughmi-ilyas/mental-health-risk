@@ -29,7 +29,6 @@ mental-health-risk/
 ├── app/app.py                            # application Streamlit
 ├── models/best_model.joblib              # pipeline complet (preprocessing + scaler + modèle)
 ├── tests/test_project.py                 # tests rapides (données, modèle, application)
-├── docs/                                 # explications du code et des concepts ML
 ├── docker-compose.yml                    # Airflow en local
 └── requirements.txt
 ```
@@ -98,16 +97,17 @@ Lancer une exécution manuelle : bouton « Déclencher » dans l'interface, ou
 `docker compose exec airflow airflow dags test mental_health_pipeline`.
 Si le DAG apparaît en pause (interrupteur à côté du nom), l'activer pour que le planning hebdomadaire tourne.
 
-![Airflow](docs/screenshots/airflow.jpg)
 
 ## Application Streamlit
 
 On remplit le formulaire de l'étudiant, on clique sur **Prédire**, et l'application affiche le niveau de risque.
 Les champs ont des bornes (min / max) et l'application refuse un temps sur les réseaux sociaux supérieur au temps d'écran.
 
-![Application](docs/screenshots/prediction.jpg)
+## Tests et CI
 
-## Documentation
+```bash
+pip install -r requirements.txt pytest
+python -m pytest tests -q
+```
 
-- [docs/EXPLICATION_CODE_NOTEBOOKS.md](docs/EXPLICATION_CODE_NOTEBOOKS.md) — explication du code et des choix techniques.
-- [docs/GUIDE_CONCEPTS_ML.md](docs/GUIDE_CONCEPTS_ML.md) — concepts ML (IQR, imputation, scaling, encodage, data leakage, métriques…).
+Les tests (données, modèle, application Streamlit) tournent aussi sur GitHub Actions à chaque push et pull request (`.github/workflows/ci.yml`).
